@@ -174,6 +174,10 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
  .dpill,.dcard .noticed{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .dcard .dbody .btn{color:#1d1b18;background:#fff;border:1px solid #d8cfc0}.dcard .dbody .btn:hover{border-color:#8a5d00}
 
+.dcard .rwd{display:inline-block;margin-top:8px;font-size:.95rem;color:#FFC93C;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.45);border-radius:12px;padding:6px 12px}
+.dcard .rwd b{color:#FFC93C}.dcard .rwdx{display:block;color:#cbbf9a;font-size:.85rem;margin-top:1px}
+@media print{.dcard .rwd{color:#6b4e00!important;background:#fff6dc!important;border-color:#e0c26a!important}.dcard .rwd b{color:#6b4e00!important}.dcard .rwdx{color:#6b6457!important}}
+
 #app{padding-bottom:28px}#next{scroll-margin-bottom:20px}.reason{scroll-margin-top:12px;scroll-margin-bottom:20px}   
 </style>
 
@@ -454,6 +458,11 @@ function freshIdeas(sess, ids, goOver){
   return pick.map(x=>({k:x.k, why:x.unsure?'you got it right, but you were not sure':x.reasonWrong?'your answers were right, but not the best reason':x.slow>1.15?'you took longest on it':'so it stays strong'}));
 }
 
+ 
+function rewardsFor(sess,set){ const st=sess.stretch, tried=!!(st&&st.choice!=null), ok=tried&&set.stretch&&st.choice===set.stretch.answer;
+  const sx=tried?(ok?15:5):0; return {xp:50+sx, coins:5, stretchXp:sx}; }
+function rewardLine(sess,set){ if(!sess||!sess.finishedAt) return ''; const r=rewardsFor(sess,set);
+  return `<div class="rwd">You earned <b>⭐ ${r.xp} XP</b> · <b>🪙 ${r.coins} coins</b>${r.stretchXp?`<span class="rwdx">Including ⭐ ${r.stretchXp} for the stretch question</span>`:''}</div>`; }
 function resultView(sess, forAdult){
   const set=SETS[sess.set], ideas=scoreIdeas(sess), Q=set.questions;
   const order=Object.keys(set.practice||{}), ids=Object.keys(ideas).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99));    
@@ -532,7 +541,7 @@ function resultView(sess, forAdult){
   const answers=ids.map(k=>{ const w=wrongs(k); return w?`<div class="qa"><b>${esc(name(k))}</b><div class="wrongs">${w}</div></div>`:''; }).join('');
   let h=`<section class="sec night result dcard"><div class="dtop">${mishu(hello)}
    <h1>Your Disha card: ${esc(set.chapter)}${set.form?`, ${dn(set.form)}`:''}</h1>
-   <div class="rstrip"><span class="rn">${right} of ${Q.length} (${pc(right,Q.length)}%)</span>${forms.length>1?`<span class="since">${forms.map(x=>`${dn(x.f)}: <b>${x.r}</b> (${pc(x.r,x.n)}%)`).join(' → ')}</span>`:`<span class="since">right</span>`}</div></div>
+   <div class="rstrip"><span class="rn">${right} of ${Q.length} (${pc(right,Q.length)}%)</span>${forms.length>1?`<span class="since">${forms.map(x=>`${dn(x.f)}: <b>${x.r}</b> (${pc(x.r,x.n)}%)`).join(' → ')}</span>`:`<span class="since">right</span>`}</div>${rewardLine(sess,set)}</div></div>
    <div class="dbody">
    <h2>How you did in each topic</h2><div class="ideas">${ids.map(row).join('')}</div>${noticed}
    ${todo.length?`<h2>What to do next</h2><div class="card todo">${todo.map(t=>`<div class="irow">${t}</div>`).join('')}</div>`:''}
