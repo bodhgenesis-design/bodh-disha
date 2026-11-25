@@ -210,7 +210,7 @@ const OUT_KEY='bodhTrial.outbox.v1';
 let OUTBOX={}; try{ OUTBOX=JSON.parse(localStorage.getItem(OUT_KEY)||'{}'); }catch(e){}
 const outSave=()=>{ try{ localStorage.setItem(OUT_KEY,JSON.stringify(OUTBOX)); }catch(e){} };
  
-function childFile(s){ const c=JSON.parse(JSON.stringify(s)); delete c.name; return {format:FORMAT, exportedAt:now(), sets:{[s.set]:SETS[s.set]}, sessions:[c]}; }
+function childFile(s){ const c=JSON.parse(JSON.stringify(s)); return {format:FORMAT, exportedAt:now(), sets:{[s.set]:SETS[s.set]}, sessions:[c]}; }
 let sending=false, sendAgain=false;
 async function sendOne(id){ const s=DB.sessions[id]; if(!SEND.url||!s||!s.finishedAt) return false;
   const o=OUTBOX[id]=OUTBOX[id]||{}; o.tries=(o.tries||0)+1; o.last=now(); delete o.error; outSave();
@@ -246,7 +246,7 @@ let fromCheck=false;
 let view='home', setId=SETS['lv-A']?'lv-A':Object.keys(SETS)[0], cur=null, qi=0, shownAt=0, adultOk=false, pendingCode='', notice='';
  
 let pendingName='', pendingCls='', pendingRoll='';
-const byName=()=>DB.signin==='name';
+const byName=()=>(DB.signin||(FROM_BODH?'name':'code'))==='name';    
 const cleanName=t=>String(t||'').replace(/\s+/g,' ').trim();
 const normCls=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const firstName=x=>x&&x.name?x.name.split(' ')[0]:(x?x.code:'');
@@ -798,10 +798,10 @@ function adult(){
   </section>`}
   <section class="sec"><b>How children sign in on this computer</b>
    <div class="row"><button class="btn" id="siCode" aria-pressed="${!byName()}">A code from the teacher (7L-03)</button><button class="btn" id="siName" aria-pressed="${byName()}">Their name, class and roll number</button></div>
-   <div class="muted">${byName()?'Children type their name, class and roll number: no code list needed. Disha 1, 2 and 3 are joined by class and roll number, so a name spelt differently still joins up. The teacher’s and the family’s cards show the name; the School Disha names no one. Choose this on every computer used, and only where the parents’ consent allows names.':'Children type the code on the teacher’s list. Their names are not on the computer.'}</div>
+   <div class="muted">${byName()?(FROM_BODH?'Children type their name, class and roll number: no code list needed. These go to Bodh with the answers, and are then removed from this laptop.':'Children type their name, class and roll number: no code list needed. Disha 1, 2 and 3 are joined by class and roll number, so a name spelt differently still joins up. The teacher’s and the family’s cards show the name; the School Disha names no one. Choose this on every computer used, and only where the parents’ consent allows names.'):'Children type the code on the teacher’s list. Their names are not on the computer.'}</div>
   </section>
   <section class="sec"><b>Answers by email</b>
-   ${SEND.url?`<div>Each child’s answers are emailed to <b>${esc(SEND.to)}</b> when they finish: codes only, never a name. ${FROM_BODH?'Once they have arrived, they are removed from this laptop. Bodh sends the Disha cards and reports.':'They stay on this laptop too.'}</div>
+   ${SEND.url?`<div>Each child’s answers are emailed to <b>${esc(SEND.to)}</b> when they finish, with the child’s name, class and roll number. ${FROM_BODH?'Once they have arrived, they are removed from this laptop. Bodh sends the Disha cards and reports.':'They stay on this laptop too.'}</div>
    <div class="row"><span class="chip">${Object.values(DB.sessions).filter(s=>s.finishedAt&&OUTBOX[s.id]&&OUTBOX[s.id].sent).length} emailed</span><span class="chip">${Object.values(DB.sessions).filter(s=>s.finishedAt&&!(OUTBOX[s.id]&&OUTBOX[s.id].sent)).length} waiting to send</span><button class="btn" id="sendAll" ${Object.values(DB.sessions).some(s=>s.finishedAt)?'':'disabled'}>${sending?'Sending…':'Send all again'}</button></div>
    <div class="muted">Waiting means no internet yet: they go by themselves when the connection is back. “Send all again” sends every finished test again; the reports count each test once.</div>`
    :'<div class="muted">Email is not set up on this copy of the test. Save the answers as a file, below.</div>'}
@@ -905,7 +905,7 @@ function wire(){
       if(!/^[0-9]{1,2}[A-Z]{0,3}$/.test(pendingCls)){ notice='Please type your class, for example 7B.'; return show(); }
       if(!pendingRoll||+pendingRoll<1){ notice='Please type your roll number, for example 12.'; return show(); }
       pendingCode=pendingCls+'-'+pendingRoll; notice=''; return go('confirm'); }
-    const c=normCode($('#code').value); if(!/^[A-Z0-9][A-Z0-9-]{1,11}$/.test(c)){ notice='Please type your code, for example 7L-01.'; pendingCode=c; return show(); } pendingCode=c; go('confirm'); });
+    const c=normCode($('#code').value); if(!/^[0-9]{1,2}[A-Z]{1,3}-[0-9]{1,4}$/.test(c)){ notice='Please type your code: your class, a dash and your roll number, for example 7L-03.'; pendingCode=c; return show(); }     pendingCode=c; go('confirm'); });
   on('#codeBack',()=>{ notice=''; go('code'); });
   on('#codeYes',()=>{ notice=''; const r=startOrResume(pendingCode, byName()?pendingName:''); go(r==='resume'?'q':'intro'); });
   on('#go',()=>go(wantsPredict()?'predict':'q'));
