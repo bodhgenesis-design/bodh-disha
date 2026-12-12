@@ -253,7 +253,7 @@ let fromCheck=false;
 let view='home', setId=SETS['lv-A']?'lv-A':Object.keys(SETS)[0], cur=null, qi=0, shownAt=0, adultOk=false, pendingCode='', notice='';
  
 let pendingName='', pendingCls='', pendingRoll='';
-const byName=()=>(DB.signin||(FROM_BODH?'name':'code'))==='name';    
+const byName=()=>FROM_BODH||(DB.signin||'code')==='name';    
 const cleanName=t=>String(t||'').replace(/\s+/g,' ').trim();
 const normCls=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const firstName=x=>x&&x.name?x.name.split(' ')[0]:(x?x.code:'');
@@ -816,7 +816,7 @@ function adult(){
    <div id="reportMsg" class="note" hidden></div>
   </section>`}
   <section class="sec"><b>How children sign in on this computer</b>
-   <div class="row"><button class="btn" id="siCode" aria-pressed="${!byName()}">A code from the teacher (7L-03)</button><button class="btn" id="siName" aria-pressed="${byName()}">Their name, class and roll number</button></div>
+   ${FROM_BODH?'':`<div class="row"><button class="btn" id="siCode" aria-pressed="${!byName()}">A code from the teacher (7L-03)</button><button class="btn" id="siName" aria-pressed="${byName()}">Their name, class and roll number</button></div>`}
    <div class="muted">${byName()?(FROM_BODH?'Children type their name, class and roll number: no code list needed. These go to Bodh with the answers, and are then removed from this laptop.':'Children type their name, class and roll number: no code list needed. Disha 1, 2 and 3 are joined by class and roll number, so a name spelt differently still joins up. The teacher’s and the family’s cards show the name; the School Disha names no one. Choose this on every computer used, and only where the parents’ consent allows names.'):'Children type the code on the teacher’s list. Their names are not on the computer.'}</div>
   </section>
   <section class="sec"><b>Answers by email</b>
