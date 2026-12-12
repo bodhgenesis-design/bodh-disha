@@ -520,11 +520,13 @@ function resultView(sess, forAdult){
    
   const AX=(forAdult==='report'&&typeof acrossDisha==='function')?acrossDisha(sess.code):null, ax=AX&&AX.last===set.form?AX:{same:[],fixed:[]};
   const sameOn=t=>{ const e=ax.same.find(x=>x.t===t); return e?e.on.slice(0,-1).map(f=>dn(f)).join(' and '):''; };
-  const fixedH=ax.fixed.filter(e=>kid(e.t)).map(e=>`<div class="noticed fixedx">🎉 <b>You fixed a mistake from Disha 1.</b> Now you know: ${esc(kid(e.t))}</div>`).join('');
+  const fixedH=ax.fixed.filter(e=>kid(e.t)).map(e=>`<div class="noticed fixedx">🎉 <b>You fixed a mistake from Disha 1:</b> ${esc(kid(e.t))}</div>`).join('');
   const noticed=Object.entries(seen).filter(([t,qs])=>qs.size>=3&&(sureOf[t]||new Set()).size>=3&&tail(Math.max(offered(t),qs.size),qs.size)<=0.1&&kid(t)).sort((a,b)=>b[1].size-a[1].size)
     .map(([t,qs])=>{ const parts=[...new Set([...qs].map(id=>Q.find(q=>q.id===id).concept))].map(k=>esc(name(k)));
       const so=sameOn(t);
-      return `<div class="noticed">🦉 <b>Mishu noticed</b> one wrong idea on ${qs.size} questions.${so?` <b>Same mix-up as on ${so}.</b>`:''} <b>Remember:</b> ${esc(kid(t))}</div>`; }).join('')+fixedH;
+       
+      return so?`<div class="noticed">🦉 <b>Same mix-up as on ${so}:</b> <b>Remember:</b> ${esc(kid(t))}</div>`
+               :`<div class="noticed">🦉 <b>Mishu noticed</b> one wrong idea on ${qs.size} questions. <b>Remember:</b> ${esc(kid(t))}</div>`; }).join('')+fixedH;
    
   const rt=rateOf(sess.predict);
   const pill=k=>{ const [e,t]=st(k), go=goOver.includes(k);
