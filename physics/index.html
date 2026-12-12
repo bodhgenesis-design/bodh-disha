@@ -302,6 +302,7 @@
 
 <div class="step active" id="s0">
  <div class="wrap"><div class="inner tc">
+  <div id="icpDue" style="display:none"></div>
   <div class="hero-emoji af af1" style="font-size:clamp(3.5rem,9vw,6rem);line-height:1;">📏</div>
   <div class="title-big af af2" style="margin:6px 0;">Physical Quantities and Measurement</div>
   <div class="sub af af3" style="max-width:900px;margin:0 auto 6px;white-space:normal;font-weight:400;">Grade 6 Physics &mdash; <em style="color:var(--gold);font-style:normal;font-weight:700;">Why we need standard units, and how we measure length, area, mass and time</em>.</div>
@@ -335,6 +336,9 @@
 </div>
 
 
+
+<div class="step" id="sw1"><div class="wrap"><div class="inner"><div class="icp" id="icp_sw1"></div></div></div></div>
+
 <div class="step" id="mod2"><div class="wrap"><div class="inner" id="mod2_inner"></div></div></div>
 
 
@@ -348,6 +352,9 @@
 </div>
 
 
+
+<div class="step" id="sw2"><div class="wrap"><div class="inner"><div class="icp" id="icp_sw2"></div></div></div></div>
+
 <div class="step" id="mod3"><div class="wrap"><div class="inner" id="mod3_inner"></div></div></div>
 
 
@@ -360,6 +367,9 @@
  </div></div>
 </div>
 
+
+
+<div class="step" id="sw3"><div class="wrap"><div class="inner"><div class="icp" id="icp_sw3"></div></div></div></div>
 
 <div class="step" id="mod4"><div class="wrap"><div class="inner" id="mod4_inner"></div></div></div>
 
@@ -376,6 +386,9 @@
 
 <div class="step" id="mod5"><div class="wrap"><div class="inner" id="mod5_inner"></div></div></div>
 
+
+
+<div class="step" id="snum"><div class="wrap"><div class="inner"><div class="icp" id="icp_snum"></div></div></div></div>
 
 <div class="step" id="sq5">
  <div class="wrap"><div class="inner">
@@ -1330,8 +1343,8 @@ window.addEventListener('unhandledrejection', function(e){
 (function(){const s=document.getElementById('stars');for(let i=0;i<46;i++){const d=document.createElement('div');d.className='star';const sz=Math.random()*3+1.5;d.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;animation-delay:${Math.random()*5}s`;s.appendChild(d);}})();
 
  
-const STEPS=["s0", "mod1", "sq1", "mod2", "sq2", "mod3", "sq3", "mod4", "sq4", "mod5", "sq5", "mod6", "sq6", "mod7", "sq7", "mod8", "sq8", "smatch", "s2", "s4", "s5", "s6", "steach", "s7", "skaizen", "s8", "srecap", "s9", "srevise"]
-const STEP_NAMES=["Intro", "Module 1 · Measuring With Our Bodies", "Module 1 · Quiz", "Module 2 · A Number and a Unit", "Module 2 · Quiz", "Module 3 · What Makes a Good Standard", "Module 3 · Quiz", "Module 4 · One System for the Whole World", "Module 4 · Quiz", "Module 5 · Measuring Length", "Module 5 · Quiz", "Module 6 · Measuring Area", "Module 6 · Quiz", "Module 7 · Measuring Mass", "Module 7 · Quiz", "Module 8 · Measuring Time", "Module 8 · Quiz", "Match the Terms", "Quick Fact Check", "Lightning Drill", "Flash Cards", "The Measuring Challenge", "Teach Mishu", "Memory Garden", "Kaizen Focus", "Kaizen Dashboard", "Treasure Hunt Recap", "Measurement Champion", "Revision Zone"]
+const STEPS=["s0", "mod1", "sq1", "sw1", "mod2", "sq2", "sw2", "mod3", "sq3", "sw3", "mod4", "sq4", "mod5", "snum", "sq5", "mod6", "sq6", "mod7", "sq7", "mod8", "sq8", "smatch", "s2", "s4", "s5", "s6", "steach", "s7", "skaizen", "s8", "srecap", "s9", "srevise"]
+const STEP_NAMES=["Intro", "Module 1 · Measuring With Our Bodies", "Module 1 · Quiz", "Module 1 · Write it the ICSE way", "Module 2 · A Number and a Unit", "Module 2 · Quiz", "Module 2 · Write it the ICSE way", "Module 3 · What Makes a Good Standard", "Module 3 · Quiz", "Module 3 · Write it the ICSE way", "Module 4 · One System for the Whole World", "Module 4 · Quiz", "Module 5 · Measuring Length", "Module 5 · Solve it step by step", "Module 5 · Quiz", "Module 6 · Measuring Area", "Module 6 · Quiz", "Module 7 · Measuring Mass", "Module 7 · Quiz", "Module 8 · Measuring Time", "Module 8 · Quiz", "Match the Terms", "Quick Fact Check", "Lightning Drill", "Flash Cards", "The Measuring Challenge", "Teach Mishu", "Memory Garden", "Kaizen Focus", "Kaizen Dashboard", "Treasure Hunt Recap", "Measurement Champion", "Revision Zone"]
 const READ_LOCK=20; 
 
 const S={
@@ -2078,7 +2091,7 @@ function buildDots(){
  
 const MODULE_PASS_THRESHOLD=0.6;
 const MODULE_ORDER=['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
-const STEP_MODULE_REQUIREMENT={mod2: 1, sq2: 1, mod3: 2, sq3: 2, mod4: 3, sq4: 3, mod5: 4, sq5: 4, mod6: 5, sq6: 5, mod7: 6, sq7: 6, mod8: 7, sq8: 7, smatch: 8, s2: 8, s4: 8, s5: 8, s6: 8, steach: 8, s7: 8, skaizen: 8, s8: 8, srecap: 8, s9: 8}
+const STEP_MODULE_REQUIREMENT={mod2: 1, sq2: 1, mod3: 2, sq3: 2, mod4: 3, sq4: 3, mod5: 4, sq5: 4, mod6: 5, sq6: 5, mod7: 6, sq7: 6, mod8: 7, sq8: 7, smatch: 8, s2: 8, s4: 8, s5: 8, s6: 8, steach: 8, s7: 8, skaizen: 8, s8: 8, srecap: 8, s9: 8, sw1: 1, sw2: 2, sw3: 3, snum: 4}
 function moduleResultPassed(modId){
   const r=getModuleResult(modId); if(!r) return false;
   const total=(MOD_QUIZZES[modId]&&MOD_QUIZZES[modId].mcqs&&MOD_QUIZZES[modId].mcqs.length)||5;
@@ -2245,24 +2258,24 @@ document.addEventListener('keydown',e=>{
  
 const JOURNEY=[
   {idx:1,t:"Same Table, Five Answers",d:"Module 1 · Measuring With Our Bodies",ic:"✋",cls:"ic-tree",acc:"#FF8C42"},
-  {idx:3,t:"A Number and a Unit",d:"Module 2 · A Number and a Unit",ic:"🔢",cls:"ic-cap",acc:"#4DA3FF"},
-  {idx:5,t:"What Makes a Good Standard?",d:"Module 3 · What Makes a Good Standard",ic:"⚖️",cls:"ic-connect",acc:"#A78BFA"},
-  {idx:7,t:"One Unit for the Whole World",d:"Module 4 · One System for the Whole World",ic:"🌍",cls:"ic-pages",acc:"#2ECC71"},
-  {idx:9,t:"How Long Is It?",d:"Module 5 · Measuring Length",ic:"📏",cls:"ic-tree",acc:"#22D3EE"},
-  {idx:11,t:"How Much Surface?",d:"Module 6 · Measuring Area",ic:"🟩",cls:"ic-cap",acc:"#2ECC71"},
-  {idx:13,t:"How Much Matter?",d:"Module 7 · Measuring Mass",ic:"🪨",cls:"ic-connect",acc:"#A78BFA"},
-  {idx:15,t:"Telling Time",d:"Module 8 · Measuring Time",ic:"⏱️",cls:"ic-pages",acc:"#FFC93C"},
-  {idx:17,t:"Match the Terms",d:"Match each term to its meaning",ic:"🧩",cls:"ic-pages",acc:"#A78BFA"},
-  {idx:18,t:"Quick Fact Check",d:"Fill in the missing word",ic:"🔍",cls:"ic-connect",acc:"#2ECC71"},
-  {idx:19,t:"Lightning Drill",d:"Six questions, no timer",ic:"⚡",cls:"ic-cap",acc:"#FFC93C"},
-  {idx:20,t:"Flash Cards",d:"Picture the answer, then flip",ic:"🃏",cls:"ic-sword",acc:"#FF8C42"},
-  {idx:21,t:"The Measuring Challenge",d:"Write all you remember",ic:"✍️",cls:"ic-water",acc:"#FF6B6B"},
-  {idx:23,t:"Memory Garden",d:"Water the ideas that are fading",ic:"🪴",cls:"ic-graph",acc:"#22D3EE"},
-  {idx:24,t:"Kaizen Focus",d:"A little focused practice",ic:"🕯️",cls:"ic-brain",acc:"#A78BFA"},
-  {idx:25,t:"Kaizen Dashboard",d:"Your 1% better progress",ic:"📈",cls:"ic-brain",acc:"#2ECC71"},
-  {idx:26,t:"Treasure Hunt",d:"Recap every idea",ic:"💎",cls:"ic-graph",acc:"#FFC93C"},
-  {idx:27,t:"Measurement Champion",d:"Certificate and report",ic:"🏆",cls:"ic-cup",acc:"#FFC93C"},
-  {idx:28,t:"Revision Zone",d:"Revise anything, anytime",ic:"📚",cls:"ic-pages",acc:"#4DA3FF"}
+  {idx:4,t:"A Number and a Unit",d:"Module 2 · A Number and a Unit",ic:"🔢",cls:"ic-cap",acc:"#4DA3FF"},
+  {idx:7,t:"What Makes a Good Standard?",d:"Module 3 · What Makes a Good Standard",ic:"⚖️",cls:"ic-connect",acc:"#A78BFA"},
+  {idx:10,t:"One Unit for the Whole World",d:"Module 4 · One System for the Whole World",ic:"🌍",cls:"ic-pages",acc:"#2ECC71"},
+  {idx:12,t:"How Long Is It?",d:"Module 5 · Measuring Length",ic:"📏",cls:"ic-tree",acc:"#22D3EE"},
+  {idx:15,t:"How Much Surface?",d:"Module 6 · Measuring Area",ic:"🟩",cls:"ic-cap",acc:"#2ECC71"},
+  {idx:17,t:"How Much Matter?",d:"Module 7 · Measuring Mass",ic:"🪨",cls:"ic-connect",acc:"#A78BFA"},
+  {idx:19,t:"Telling Time",d:"Module 8 · Measuring Time",ic:"⏱️",cls:"ic-pages",acc:"#FFC93C"},
+  {idx:21,t:"Match the Terms",d:"Match each term to its meaning",ic:"🧩",cls:"ic-pages",acc:"#A78BFA"},
+  {idx:22,t:"Quick Fact Check",d:"Fill in the missing word",ic:"🔍",cls:"ic-connect",acc:"#2ECC71"},
+  {idx:23,t:"Lightning Drill",d:"Six questions, no timer",ic:"⚡",cls:"ic-cap",acc:"#FFC93C"},
+  {idx:24,t:"Flash Cards",d:"Picture the answer, then flip",ic:"🃏",cls:"ic-sword",acc:"#FF8C42"},
+  {idx:25,t:"The Measuring Challenge",d:"Write all you remember",ic:"✍️",cls:"ic-water",acc:"#FF6B6B"},
+  {idx:27,t:"Memory Garden",d:"Water the ideas that are fading",ic:"🪴",cls:"ic-graph",acc:"#22D3EE"},
+  {idx:28,t:"Kaizen Focus",d:"A little focused practice",ic:"🕯️",cls:"ic-brain",acc:"#A78BFA"},
+  {idx:29,t:"Kaizen Dashboard",d:"Your 1% better progress",ic:"📈",cls:"ic-brain",acc:"#2ECC71"},
+  {idx:30,t:"Treasure Hunt",d:"Recap every idea",ic:"💎",cls:"ic-graph",acc:"#FFC93C"},
+  {idx:31,t:"Measurement Champion",d:"Certificate and report",ic:"🏆",cls:"ic-cup",acc:"#FFC93C"},
+  {idx:32,t:"Revision Zone",d:"Revise anything, anytime",ic:"📚",cls:"ic-pages",acc:"#4DA3FF"}
 ]
 
 function renderJourney(){
@@ -4414,6 +4427,7 @@ function bodhBuildReport(){
     modulesDone:(function(){ try{ return MODULE_ORDER.filter(function(m){ var r=getModuleResult(m), q=MOD_QUIZZES[m]; var tot=(q&&q.mcqs&&q.mcqs.length)||5;
       return !!(r && (r.bestCombined!=null ? r.bestCombined*3>=r.combinedTotal*2 : (r.bestScore!=null && _modPassedBy(r.bestScore, r.matchCorrect||0, tot, r.matchTotal||0)))); }).length; }catch(e){ return 0; } })(),
     modulesTotal:(typeof MODULE_ORDER!=='undefined')?MODULE_ORDER.length:0,
+    icse:(LM&&LM.icse)||null,    
     xp:(LM&&LM.xp)||0,
     coins:(LM&&LM.coins)||0,
     level:lvl,
@@ -6409,7 +6423,7 @@ function build(){
   STEPS.forEach(function(id,i){
     var m=/^mod(\d+)$/.exec(id);
     if(m){mods.push({n:+m[1],i:i,q:idx('sq'+m[1])});return;}
-    if(/^sq\d+$/.test(id)) return;
+    if(/^sq\d+$/.test(id)||(window.ICP&&ICP.PAGES[id])) return;
     (START[id]?other.start:PRACTICE[id]?other.prac:REVIEW[id]?other.rev:other.act).push(i);
   });
   function tiles(list){return '<div class="cm-grid">'+list.map(function(i){
@@ -6423,7 +6437,7 @@ function build(){
   mods.forEach(function(m){
     var here=(S.cur===m.i||S.cur===m.q);
     h+='<div class="cm-mod'+(here?' here':'')+'"><div class="cm-n">'+m.n+'</div><div class="cm-t"><b>'+esc(nameOf(m.i))+'</b><span>'+(here?'You are here · ':'')+esc(quizLine(m.n))+'</span></div>'
-      +'<div class="cm-go"><button type="button" data-go="'+m.i+'">📖 Lessons</button>'+(m.q>=0?'<button type="button" class="q" data-go="'+m.q+'">📝 Quiz</button>':'')+'</div></div>';
+      +'<div class="cm-go"><button type="button" data-go="'+m.i+'">📖 Lessons</button>'+(m.q>=0?'<button type="button" class="q" data-go="'+m.q+'">📝 Quiz</button>':'')+(function(){ var o=''; Object.keys((window.ICP&&ICP.PAGES)||{}).forEach(function(pg){ if(ICP.PAGES[pg].mod===m.n){ var j=idx(pg); if(j>=0) o+='<button type="button" class="w" data-go="'+j+'">'+(ICP.PAGES[pg].kind==='w'?'✍️ Write':'🧮 Solve')+'</button>'; } }); return o; })()+'</div></div>';
   });
   if(other.act.length) h+='<div class="cm-h">Activities</div>'+tiles(other.act);
   if(other.prac.length) h+='<div class="cm-h">Practise</div>'+tiles(other.prac);
@@ -6670,6 +6684,471 @@ function _mfDirect(e, key){
     if(typeof goToStep==='function'){ var g=goToStep; window.goToStep=goToStep=function(){ stopOthers(null); return g.apply(this, arguments); }; }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<style>
+
+.icp{--ink:#f4f1e8;--mut:#b7a987;--ln:rgba(255,255,255,.13);--bg2:rgba(0,0,0,.28);--cd:rgba(255,255,255,.05);--gr:#2ECC71;--am:#F5A524;--rd:#FF6B6B;--bl:#4DA3FF;--key:rgba(255,201,60,.24);
+  max-width:760px;margin:0 auto;color:var(--ink);font-size:1.04rem;line-height:1.55;text-align:left;padding-bottom:28px}
+.icp *{box-sizing:border-box}
+.icp h1{font-family:var(--font-display);font-size:1.5rem;line-height:1.25;margin:4px 0 10px;color:#fff}
+.icp h2{font-size:1rem;margin:0 0 8px}
+.icp{padding-top:14px}
+.icp .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 8px}
+.icp .ic-pill{font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.icp .prog{font-size:.85rem;color:var(--mut)}
+.icp .ic-card{background:var(--cd);border:1px solid var(--ln);border-radius:18px;padding:16px 18px;margin:14px 0}
+.icp .mk{display:inline-block;margin-left:6px;font-weight:700;font-size:.8rem;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.icp .cmd,.icp .stage{display:inline-block;font-weight:800;font-size:.8rem;color:#0b1020;background:var(--gold);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.icp .q,.icp .prob{font-weight:700;font-size:1.06rem}
+.icp .ptext{margin-top:4px}
+.icp .q ol{margin:8px 0 0;padding-left:24px;font-weight:600}
+.icp .how{color:var(--mut);font-size:.93rem;margin-top:12px;border-left:3px solid var(--gold);padding-left:10px}
+.icp .src{color:var(--mut);font-size:.85rem;margin-top:4px}
+.icp textarea{width:100%;min-height:160px;font:inherit;color:var(--ink);background:var(--bg2);border:1.5px solid var(--ln);border-radius:14px;padding:12px}
+.icp .note{color:var(--mut);font-size:.93rem;margin:8px 2px}
+.icp button.go{width:100%;font:inherit;font-weight:800;color:#0b1020;background:var(--gold);border:0;border-radius:14px;padding:14px;min-height:52px;cursor:pointer;margin-top:12px}
+.icp button.go.sm{width:auto;margin-top:0;padding:10px 18px;min-height:44px}
+.icp button.go:disabled{opacity:.4;cursor:default}
+.icp button.ic-b{font:inherit;font-weight:700;color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid var(--ln);border-radius:12px;padding:9px 14px;min-height:44px;cursor:pointer}
+.icp .model{border-left:4px solid var(--gr)}
+.icp .model h2{color:var(--gr)}.icp .check h2{color:var(--gold)}
+.icp .model ul,.icp .model ol{margin:4px 0;padding-left:22px}.icp .model li{margin:6px 0}
+.icp .k{background:var(--key);border-radius:5px;padding:0 4px;font-weight:700}
+.icp .mine{background:var(--bg2);border-radius:12px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
+.icp .idea{border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
+.icp .idea p{margin:0 0 8px;font-weight:600}
+.icp .opts{display:flex;gap:6px;flex-wrap:wrap}
+.icp .opts button{flex:1 1 30%;font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);background:none;border:1.5px solid var(--ln);border-radius:12px;padding:10px 6px;min-height:46px;cursor:pointer}
+.icp .opts button[data-v="in"].on{border-color:var(--gr);background:rgba(46,204,113,.15)}
+.icp .opts button[data-v="part"].on{border-color:var(--am);background:rgba(245,165,36,.15)}
+.icp .opts button[data-v="miss"].on{border-color:var(--rd);background:rgba(255,107,107,.13)}
+.icp .hint{font-size:.88rem;color:var(--mut);margin-top:8px;display:none}.icp .idea.part .hint,.icp .idea.miss .hint{display:block}
+.icp .after{border-left:4px solid var(--bl)}.icp .good{border-left:4px solid var(--gr)}
+.icp .after p,.icp .good p{margin:4px 0}
+.icp .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.icp .dot.in{background:var(--gr)}.icp .dot.part{background:var(--am)}.icp .dot.miss{background:var(--rd)}
+.icp .ic-big{font-size:1.05rem;margin-bottom:10px}.icp .ic-big b{font-size:2rem;color:var(--gold)}.icp .was{display:block;color:var(--mut);font-size:.9rem;margin-top:2px}
+.icp .srow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--ln)}.icp .scmd{flex:1;font-weight:600}.icp .sdots{display:flex;gap:5px}.icp .sdots .dot{width:12px;height:12px;margin:0}.icp .srow .sn{min-width:52px;text-align:right;color:var(--mut);font-size:.9rem}
+.icp .skey{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:.82rem;color:var(--mut)}
+.icp .wl{margin:4px 0 0;padding:0;list-style:none}.icp .wl li{padding:5px 0;border-top:1px solid var(--ln)}.icp .wl li:first-child{border-top:0}.icp .wl .dot{margin-right:8px}
+.icp .cmp{display:block;font-size:.85rem;color:var(--mut);margin-top:2px}
+.icp .toast{background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.5);color:var(--gold);font-weight:800;border-radius:14px;padding:6px 14px;display:inline-block;margin:0 0 6px}
+.icp .earn{font-weight:800;color:var(--gold);margin:6px 2px 10px}
+.icp details.earlier{margin:12px 0}.icp details.earlier summary{cursor:pointer;color:var(--gold);font-weight:700;min-height:44px;display:flex;align-items:center}
+.icp .steps6{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0;font-size:.85rem}
+.icp .steps6 span{border:1px solid var(--ln);border-radius:10px;padding:6px 8px;color:var(--mut)}.icp .steps6 b{color:var(--ink)}
+@media (max-width:420px){.icp .steps6{grid-template-columns:repeat(2,1fr)}}
+.icp .step6{border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0;background:rgba(255,255,255,.02)}
+.icp .step6.done{border-color:rgba(46,204,113,.55)}.icp .step6.locked{opacity:.45}
+.icp .sh{display:flex;align-items:center;gap:8px;font-weight:800;margin-bottom:6px}
+.icp .step6 .sn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(255,201,60,.18);color:var(--gold);font-size:.85rem}
+.icp .step6.done .sn{background:rgba(46,204,113,.2);color:var(--gr)}
+.icp .what{color:var(--mut);font-size:.9rem;margin-bottom:8px}
+.icp .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.icp input.n{width:90px;font:inherit;color:var(--ink);background:var(--bg2);border:1.5px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px}
+.icp select{font:inherit;color:var(--ink);background:#1b1b33;border:1.5px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:44px;max-width:100%}
+.icp .fb{margin-top:8px;font-size:.93rem;border-radius:10px;padding:8px 10px}
+.icp .fb.no{background:rgba(255,107,107,.12);color:#ff9a9a}.icp .fb.tip{background:rgba(77,163,255,.12);color:#8cc4ff}
+.icp .shown{font-variant-numeric:tabular-nums;font-weight:600;font-size:1rem;background:var(--bg2);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.icp .why{color:var(--mut);font-size:.88rem;margin-top:6px}
+.icp .ic-tag{font-size:.82rem;font-weight:700;border-radius:999px;padding:2px 10px}
+.icp .ic-tag.a{background:rgba(46,204,113,.15);color:var(--gr)}.icp .ic-tag.h{background:rgba(245,165,36,.15);color:var(--am)}.icp .ic-tag.s{background:rgba(255,107,107,.13);color:#ff9a9a}
+.icp .ka{color:var(--gr)}.icp .kh{color:var(--am)}.icp .ks{color:#ff9a9a}
+.icp button:focus-visible,.icp textarea:focus-visible,.icp input:focus-visible,.icp select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+#icpDue{max-width:620px;margin:60px auto 18px}
+.icp-due{background:rgba(255,201,60,.1);border:1.5px solid rgba(255,201,60,.5);border-radius:16px;padding:12px 14px;text-align:left}
+.icp-due .dh{font-family:var(--font-display);font-weight:800;color:var(--gold);margin-bottom:6px}
+.icp-due button{display:block;width:100%;text-align:left;font:inherit;font-weight:700;color:#f4f1e8;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px;min-height:44px;margin-top:6px;cursor:pointer}
+</style>
+<script>
+ 
+(function(){
+var DAY=86400000, WAIT=3*DAY;
+var LBL={in:'Included',part:'Partly',miss:'Missed'};
+var MODNAME={1:'Module 1',2:'Module 2',3:'Module 3',5:'Module 5'};
+var PAGES={sw1:{kind:'w',mod:1,qs:['A1','A2']},sw2:{kind:'w',mod:2,qs:['A4']},sw3:{kind:'w',mod:3,qs:['A3']},snum:{kind:'n',mod:5}};
+ 
+var Q={
+A1:{cmd:'Give a reason',short:'Arm length as a unit',marks:2,
+ q:'Give a reason: We cannot take arm length as the unit of length.',
+ how:'How to answer “Give a reason”: First write what the problem is. Then write why it is a problem. End with what we should use instead. Write each point on a new line.',
+ model:'<ul><li>Arm length (a cubit) <span class="k">differs from person to person</span>, so different people get different readings for the same length.</li><li>So it is <span class="k">not a reliable unit</span>; we need a <span class="k">standard unit</span>, the same for everyone, to keep <span class="k">uniformity</span>.</li></ul>',
+ ideas:[['differ','Arm length differs from person to person, so readings differ','This is the reason itself. Without it, the answer only says arm length is bad, not why.'],
+        ['unreliable','So it is not reliable','ICSE marks the book’s word: unreliable (or not reliable), not “wrong”.'],
+        ['standard','We need a standard unit, the same for everyone (uniformity)','End by saying what we use instead, and why: uniformity.']]},
+A2:{cmd:'Observation',short:'Five foot readings',marks:3,
+ q:'Five classmates measured the length of their classroom with their feet. Their readings were 21, 23, 24, 22 and 25 foot lengths.<ol type="a"><li>Why are the five readings different?</li><li>What does this show about foot length as a unit?</li><li>What should they use instead, and why?</li></ol>',
+ how:'Answer each part separately: (a), (b), (c). One clear sentence each.',
+ model:'<ol type="a"><li>Each classmate’s <span class="k">foot is a different length</span>.</li><li>Foot length is <span class="k">not a reliable unit</span> of length.</li><li>A <span class="k">standard unit</span>, because it is the same for everyone, so all five would get the same reading (<span class="k">uniformity</span>).</li></ol>',
+ ideas:[['why','(a) Each foot is a different length','The room did not change; the feet did.'],
+        ['shows','(b) Foot length is not a reliable unit','Say what the readings show about the unit, not just that they are different.'],
+        ['instead','(c) A standard unit, the same for everyone, so readings agree','Both halves count: what to use, and why it works.']]},
+A3:{cmd:'Situation',short:'Two tailors',marks:3,
+ q:'Two tailors measure the same piece of cloth for a school uniform. Ravi uses his handspan and gets 12 handspans. Meena uses a measuring tape marked in a standard unit.<ol type="a"><li>Ravi’s helper measures the same cloth with his own handspan. Will he also get 12? Why?</li><li>A tailor in another town must cut exactly the same length. Whose measurement can he copy exactly: Ravi’s or Meena’s? Give a reason.</li><li>Write one difference between a handspan and a standard unit.</li></ol>',
+ how:'Answer each part separately. For (a) and (b), first give your answer, then the reason.',
+ model:'<ol type="a"><li><span class="k">No.</span> The helper’s handspan is a different length, so he will get a <span class="k">different number</span>.</li><li><span class="k">Meena’s</span>, because a standard unit is <span class="k">the same for everyone, everywhere</span>.</li><li>A handspan <span class="k">differs from person to person</span>; a standard unit is <span class="k">the same for everyone</span>.</li></ol>',
+ ideas:[['size','(a) No: the helper’s handspan is a different length','The cloth is the same; the hand is not.'],
+        ['reading','(b) Meena’s: a standard unit is the same everywhere','Say why it can be copied: it does not change from person to person or place to place.'],
+        ['reliable','(c) A handspan differs; a standard unit is the same for everyone','A difference compares the same point on both sides.']]},
+A4:{cmd:'Situation',short:'At the market',marks:3,
+ q:'At the market, Asha’s mother buys milk and rice, and checks the time so they can catch the bus home. At home, Asha’s grandmother checks whether Asha has a fever.<ol type="a"><li>Name the physical quantity measured in each of these: buying milk, buying rice, checking the time for the bus, checking for a fever. Write the quantity, not its unit.</li><li>Asha says, “We could buy rice by handfuls instead.” Is that a good idea? Give a reason.</li></ol>',
+ how:'(a) One word for each. (b) First say yes or no, then the reason.',
+ model:'<ol type="a"><li><span class="k">volume</span> (milk) · <span class="k">mass</span> (rice) · <span class="k">time</span> (the bus) · <span class="k">temperature</span> (the fever)</li><li><span class="k">No.</span> Handfuls <span class="k">differ from person to person</span>, so the amount would not be the same each time: it is <span class="k">not reliable</span>.</li></ol>',
+ ideas:[['vol','(a) milk: volume','“Litre” is the unit of volume. The question asks for the quantity: volume. Mark “partly” if you wrote the unit.'],
+        ['mass','(a) rice: mass','“Weight” is close, but the book’s word here is mass. “Kilogram” is its unit. Mark “partly” for either.'],
+        ['time','(a) the bus: time',''],
+        ['temp','(a) the fever: temperature','“Fever” or “thermometer” is not the quantity: it is temperature.'],
+        ['hand','(b) No: handfuls differ from person to person, so not reliable','First the decision, then the reason in the book’s words.']]}};
+ 
+var F={
+A1:{cmd:'Explain',short:'The table from Delhi',marks:2,q:'A family in Kolkata orders a table “six cubits long” from a carpenter in Delhi. They mean six of the father’s cubits. The table arrives, and it is the wrong length. Explain why this happened, and how they should have ordered it.',
+ how:'How to answer “Explain”: First write what caused the problem. Then write what should have been done instead. Write each point on a new line.',
+ model:'<ul><li>The carpenter measured six cubits with <span class="k">his own arm</span>, which is a different length from the father’s arm (body parts <span class="k">differ from person to person</span>), so the cubit is <span class="k">not a reliable unit</span>.</li><li>They should have given the length in a <span class="k">standard unit</span>, which is the same in Kolkata and in Delhi (<span class="k">uniformity</span>).</li></ul>',
+ ideas:[['differ','The carpenter’s arm differs from the father’s','The cause: two different arms gave two different “cubits”.'],['unreliable','So the cubit is not reliable',''],['standard','Order it in a standard unit, the same everywhere','Say what to do instead, and why it works.']]},
+A2:{cmd:'Do you agree?',short:'Aman’s handspans',marks:2,q:'Two friends measured the same rope with their handspans. Both got 9 handspans. Aman says, “That proves a handspan is a reliable unit.” Do you agree with Aman? Give a reason.',
+ how:'Start with Yes or No, then give the reason in points.',
+ model:'<ul><li><span class="k">No.</span> These two friends happen to have hands of about the same size.</li><li>Other people’s hands are a different size, so they would get <span class="k">different readings</span> for the same rope. A reliable unit must give <span class="k">the same reading for everyone</span>: a <span class="k">standard unit</span>.</li></ul>',
+ ideas:[['why','No: these two hands are about the same size','Agreement between two people does not prove a unit is reliable.'],['shows','Other people’s hands differ, so their readings would differ',''],['instead','A reliable unit gives the same reading for everyone: a standard unit','']]},
+A3:{cmd:'Situation',short:'The cloth seller',marks:3,q:'At a village fair, a cloth seller measures cloth with his arm (a cubit). A customer finds she got less cloth than her neighbour, though both paid for “four cubits” from different sellers.<ol type="a"><li>Why could this happen?</li><li>When a tall seller measures by his arm, who gains: the seller or the customer? Explain.</li><li>What should every seller use instead, and why?</li></ol>',
+ how:'Answer each part separately. For (b), first say who gains, then why.',
+ model:'<ol type="a"><li>The two sellers’ <span class="k">arms are different lengths</span>, so “four cubits” is a different length at each stall.</li><li>The <span class="k">customer</span>: a tall seller’s arm is longer, so four of his cubits is <span class="k">more cloth</span>.</li><li>A <span class="k">standard unit</span>, the same for everyone, so every customer gets the same length (<span class="k">uniformity</span>).</li></ol>',
+ ideas:[['size','(a) The sellers’ arms are different lengths',''],['reading','(b) The customer gains: a longer arm gives more cloth','Picture four long arm lengths against four short ones.'],['reliable','(c) A standard unit, the same for everyone','Both halves count: what to use, and why.']]},
+A4:{cmd:'Situation',short:'Riya’s morning',marks:3,q:'Riya’s morning: she wakes up at 6:30, drinks a glass of milk, her mother weighs flour for chapatis, and her brother’s fever is checked. Then she walks to school.<ol type="a"><li>Name the physical quantity measured in each: waking at 6:30, the milk, the flour, the fever, the walk to school. Write the quantity, not its unit.</li><li>Long ago, which one of these could people have measured with a part of the body? Name the body unit.</li></ol>',
+ how:'(a) One word for each. (b) Name the quantity, then the body unit.',
+ model:'<ol type="a"><li><span class="k">time</span> · <span class="k">volume</span> · <span class="k">mass</span> · <span class="k">temperature</span> · <span class="k">length</span> (distance)</li><li>The walk to school: <span class="k">length</span>, in <span class="k">footsteps or paces</span>.</li></ol>',
+ ideas:[['time','(a) waking at 6:30: time',''],['vol','(a) the milk: volume','Something poured is measured by volume.'],['mass','(a) the flour: mass','Something weighed on a balance is measured by mass.'],['temp','(a) the fever: temperature',''],['len','(a) the walk: length (distance)','How far something is, is a length.'],['body','(b) length, in footsteps or paces','The book’s body units for length: cubit, handspan, foot, footstep, pace.']]}};
+
+ 
+var STEPN=['Given','Required','Formula','Substitution','Calculation','Final answer'];
+var UNITS=['cm','mm','m','kg','s'];
+var near=function(a,b){ return Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b))||Math.abs(a-b)<0.0005; };
+var num=function(v){ v=String(v==null?'':v).trim().replace(',','.'); return v===''?NaN:Number(v); };
+var NP={
+p1:{stage:'I do',title:'The thickness of one coin',marks:2,src:'Textbook Experiment 5, p.13',
+ text:'Ten one-rupee coins are placed one on top of the other. The stack is 1 cm thick. What is the thickness of one coin?',
+ worked:[
+  ['Given','Number of coins = 10<br>Thickness of 10 coins = 1 cm','Write each value with its unit.'],
+  ['Required','The thickness of one coin','What the question asks for.'],
+  ['Formula','Thickness of one coin = Thickness of all the coins ÷ Number of coins','One coin is one share of the stack, so divide.'],
+  ['Substitution','Thickness of one coin = 1 cm ÷ 10','Put the values in, with the unit.'],
+  ['Calculation','1 ÷ 10 = 0.1','Work it out.'],
+  ['Final answer','The thickness of one coin is 0.1 cm (= 1 mm).','The number and its unit, always.']]},
+p2:{stage:'We do',title:'The diameter of a wire',marks:3,src:'Textbook Experiment 4, p.13',
+ text:'A thin wire is wound closely round a pencil, making 20 turns. The 20 turns measure 2 cm along the pencil. What is the diameter of the wire?',
+ tips:true,
+ s:[
+  {k:'Given',what:'Write the two values the question gives, each with its unit.',
+   f:[['Number of turns =','n1',null],['Length of the 20 turns =','g2','cm']],
+   check:function(v){ return near(num(v.n1),20)&&near(num(v.g2)*(v.g2u==='mm'?0.1:v.g2u==='m'?100:1),2)&&v.g2u!=='kg'&&v.g2u!=='s'; },
+   tip:'The question says 20 turns, and that they measure 2 cm.',model:'Number of turns = 20<br>Length of the 20 turns = 2 cm',
+   slip:function(v){ if(near(num(v.n1),2)&&near(num(v.g2),20)) return 'Check which number is which: 20 is the number of turns; 2 cm is their length.'; return ''; }},
+  {k:'Required',what:'What does the question ask you to find?',
+   pick:['The diameter of the wire','The length of the wire','The number of turns'],ans:0,
+   tip:'Read the last line of the question: “What is the …?”',model:'The diameter of the wire'},
+  {k:'Formula',what:'Build the rule.',
+   build:true,ans:['Length of all the turns','÷','Number of turns'],opts:[['Length of all the turns','Number of turns'],['÷','×','+'],['Number of turns','Length of all the turns']],lead:'Diameter of the wire =',
+   tip:'Each turn is one wire thick, laid side by side. One turn is one share of the whole length.',model:'Diameter of the wire = Length of all the turns ÷ Number of turns',
+   slip:function(v){ if(v.op==='×') return 'Multiplying would make one turn longer than all 20 together. To find one share, divide.'; return ''; }},
+  {k:'Substitution',what:'Put the values into the rule.',
+   f:[['Diameter =','sv1','cm'],['÷','sv2',null]],
+   check:function(v){ return near(num(v.sv1),2)&&v.sv1u==='cm'&&near(num(v.sv2),20); },
+   tip:'Length of all the turns ÷ number of turns: 2 cm ÷ 20.',model:'Diameter = 2 cm ÷ 20'},
+  {k:'Calculation',what:'Work it out.',
+   f:[['2 ÷ 20 =','c1',null]],
+   check:function(v){ return near(num(v.c1),0.1); },
+   tip:'2 ÷ 20 is the same as 1 ÷ 10.',model:'2 ÷ 20 = 0.1',
+   slip:function(v){ if(near(num(v.c1),10)) return 'That is 20 ÷ 2. Here it is 2 ÷ 20, a number smaller than 1.'; if(near(num(v.c1),40)) return 'That is 2 × 20. To find one share, divide.'; if(near(num(v.c1),1)) return 'Check: 20 × 1 = 20, not 2. Try again.'; return ''; }},
+  {k:'Final answer',what:'Write the answer with its unit.',
+   f:[['The diameter of the wire is','a1','cm']],
+   check:function(v){ var x=num(v.a1); return (v.a1u==='cm'&&near(x,0.1))||(v.a1u==='mm'&&near(x,1)); },
+   tip:'The number from your calculation, and the unit from your substitution.',model:'The diameter of the wire is 0.1 cm (= 1 mm)',
+   slip:function(v){ if(near(num(v.a1),0.1)&&v.a1u==='mm') return 'The number is right, but the unit is not: 0.1 cm (or 1 mm).'; return ''; }}]},
+p3:{stage:'You do',title:'Twenty coins',marks:3,src:'Textbook review numerical 1, p.31',
+ text:'Twenty one-rupee coins are placed one on top of the other. The total height is 2 cm 8 mm. What is the thickness of a single coin?',
+ tips:false,
+ s:[
+  {k:'Given',what:'Write the two values, each with its unit. Change 2 cm 8 mm into one unit first.',
+   f:[['Number of coins =','n1',null],['Height of the 20 coins =','g2','cm']],
+   check:function(v){ var h=num(v.g2); return near(num(v.n1),20)&&((v.g2u==='cm'&&near(h,2.8))||(v.g2u==='mm'&&near(h,28))); },
+   tip:'10 mm = 1 cm, so 8 mm = 0.8 cm, and 2 cm 8 mm = 2.8 cm (or 28 mm).',model:'Number of coins = 20<br>Height of the 20 coins = 2 cm 8 mm = 2.8 cm',
+   slip:function(v){ var h=num(v.g2); if(v.g2u==='cm'&&(near(h,2.08)||near(h,10)||near(h,2))) return 'Change 8 mm into cm first: 10 mm = 1 cm, so 8 mm = 0.8 cm.'; if(v.g2u==='mm'&&near(h,2.8)) return '2.8 is in cm, not mm.'; return ''; }},
+  {k:'Required',what:'What does the question ask you to find?',
+   pick:['The thickness of one coin','The height of the stack','The number of coins'],ans:0,
+   tip:'Read the last line: “What is the thickness of a single coin?”',model:'The thickness of one coin'},
+  {k:'Formula',what:'Build the rule.',
+   build:true,ans:['Height of all the coins','÷','Number of coins'],opts:[['Height of all the coins','Number of coins'],['÷','×','+'],['Number of coins','Height of all the coins']],lead:'Thickness of one coin =',
+   tip:'One coin is one share of the stack.',model:'Thickness of one coin = Height of all the coins ÷ Number of coins',
+   slip:function(v){ if(v.op==='×') return 'Multiplying would make one coin taller than the whole stack. Divide.'; return ''; }},
+  {k:'Substitution',what:'Put the values into the rule.',
+   f:[['Thickness =','sv1','cm'],['÷','sv2',null]],
+   check:function(v){ var h=num(v.sv1); return near(num(v.sv2),20)&&((v.sv1u==='cm'&&near(h,2.8))||(v.sv1u==='mm'&&near(h,28))); },
+   tip:'Height of all the coins ÷ number of coins: 2.8 cm ÷ 20.',model:'Thickness = 2.8 cm ÷ 20'},
+  {k:'Calculation',what:'Work it out.',
+   f:[['Your division =','c1',null]],
+   check:function(v,all){ var x=num(v.c1), mm=all.sv1u==='mm'; return mm?near(x,1.4):near(x,0.14); },
+   tip:'2.8 ÷ 20: first 2.8 ÷ 2 = 1.4, then ÷ 10 = 0.14.',model:'2.8 ÷ 20 = 0.14',
+   slip:function(v){ var x=num(v.c1); if(near(x,1.4)) return 'Check: 20 × 1.4 = 28, not 2.8. Look at where the decimal point goes.'; if(near(x,56)) return 'That is 2.8 × 20. To find one share, divide.'; return ''; }},
+  {k:'Final answer',what:'Write the answer with its unit.',
+   f:[['The thickness of one coin is','a1','cm']],
+   check:function(v){ var x=num(v.a1); return (v.a1u==='cm'&&near(x,0.14))||(v.a1u==='mm'&&near(x,1.4)); },
+   tip:'0.14 cm (or 1.4 mm).',model:'The thickness of one coin is 0.14 cm (= 1.4 mm)',
+   slip:function(v){ if(near(num(v.a1),0.14)&&v.a1u==='mm') return 'The number is right, but the unit is not: 0.14 cm (or 1.4 mm).'; return ''; }}]},
+ 
+p4:{stage:'You do',title:'The wire round a pencil',marks:3,src:'The same method as Experiment 4, p.13',
+ text:'A thin wire wound round a pencil makes 25 turns, touching each other. The turns cover 1 cm 5 mm. Find the diameter of the wire.',
+ tips:false,
+ s:[
+  {k:'Given',what:'Write the two values, each with its unit. Change 1 cm 5 mm into one unit first.',
+   f:[['Number of turns =','n1',null],['Length of the 25 turns =','g2','cm']],
+   check:function(v){ var h=num(v.g2); return near(num(v.n1),25)&&((v.g2u==='cm'&&near(h,1.5))||(v.g2u==='mm'&&near(h,15))); },
+   tip:'10 mm = 1 cm, so 5 mm = 0.5 cm, and 1 cm 5 mm = 1.5 cm (or 15 mm).',model:'Number of turns = 25<br>Length of the 25 turns = 1 cm 5 mm = 1.5 cm',
+   slip:function(v){ var h=num(v.g2); if(v.g2u==='cm'&&(near(h,1.05)||near(h,6)||near(h,1))) return 'Change 5 mm into cm first: 10 mm = 1 cm, so 5 mm = 0.5 cm.'; if(v.g2u==='mm'&&near(h,1.5)) return '1.5 is in cm, not mm.'; if(near(num(v.n1),1.5)||near(num(v.n1),15)) return 'Check which number is which: 25 is the number of turns; 1 cm 5 mm is their length.'; return ''; }},
+  {k:'Required',what:'What does the question ask you to find?',
+   pick:['The diameter of the wire','The length of the wire','The number of turns'],ans:0,
+   tip:'Read the last line: “Find the diameter of the wire.”',model:'The diameter of the wire'},
+  {k:'Formula',what:'Build the rule.',
+   build:true,ans:['Length of all the turns','÷','Number of turns'],opts:[['Length of all the turns','Number of turns'],['÷','×','+'],['Number of turns','Length of all the turns']],lead:'Diameter of the wire =',
+   tip:'Each turn is one wire thick, laid side by side. One turn is one share of the whole length.',model:'Diameter of the wire = Length of all the turns ÷ Number of turns',
+   slip:function(v){ if(v.op==='×') return 'Multiplying would make one turn longer than all 25 together. To find one share, divide.'; return ''; }},
+  {k:'Substitution',what:'Put the values into the rule.',
+   f:[['Diameter =','sv1','cm'],['÷','sv2',null]],
+   check:function(v){ var h=num(v.sv1); return near(num(v.sv2),25)&&((v.sv1u==='cm'&&near(h,1.5))||(v.sv1u==='mm'&&near(h,15))); },
+   tip:'Length of all the turns ÷ number of turns: 1.5 cm ÷ 25.',model:'Diameter = 1.5 cm ÷ 25'},
+  {k:'Calculation',what:'Work it out.',
+   f:[['Your division =','c1',null]],
+   check:function(v,all){ var x=num(v.c1), mm=all.sv1u==='mm'; return mm?near(x,0.6):near(x,0.06); },
+   tip:'1.5 ÷ 25: first 1.5 ÷ 5 = 0.3, then ÷ 5 = 0.06.',model:'1.5 ÷ 25 = 0.06',
+   slip:function(v,all){ var x=num(v.c1), mm=all.sv1u==='mm'; if(!mm&&near(x,0.6)) return 'Check: 25 × 0.6 = 15, not 1.5. Look at where the decimal point goes.'; if(near(x,37.5)||near(x,375)) return 'That is a multiplication. To find one share, divide.'; if(near(x,16.67)||near(x,25/1.5)) return 'That is 25 ÷ 1.5. Here it is 1.5 ÷ 25, a number smaller than 1.'; return ''; }},
+  {k:'Final answer',what:'Write the answer with its unit.',
+   f:[['The diameter of the wire is','a1','cm']],
+   check:function(v){ var x=num(v.a1); return (v.a1u==='cm'&&near(x,0.06))||(v.a1u==='mm'&&near(x,0.6)); },
+   tip:'0.06 cm (or 0.6 mm).',model:'The diameter of the wire is 0.06 cm (= 0.6 mm)',
+   slip:function(v){ if(near(num(v.a1),0.06)&&v.a1u==='mm') return 'The number is right, but the unit is not: 0.06 cm (or 0.6 mm).'; return ''; }}]}};
+
+ 
+function store(){ if(typeof LM!=='object'||!LM) return {w:{},n:{},earn:{}};
+  if(!LM.icse||typeof LM.icse!=='object') LM.icse={v:1,w:{},n:{},earn:{}};
+  ['w','n','earn'].forEach(function(k){ if(!LM.icse[k]||typeof LM.icse[k]!=='object') LM.icse[k]={}; });
+  return LM.icse; }
+function persist(){ try{ if(typeof lmSave==='function') lmSave(); }catch(e){} try{ if(typeof saveToStorage==='function') saveToStorage(); }catch(e){} }
+function give(pg, mode, xp, coins){ var st=store(), k=pg+'.'+mode, e=st.earn[k]=st.earn[k]||{xp:0,coins:0}; e.xp+=xp; e.coins+=coins;
+  try{ if(typeof RW==='object'&&RW){ RW.awardXP(xp); RW.addCoins(coins); } }catch(e2){} }
+function h(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function dateOf(ts){ try{ return new Date(ts).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}); }catch(e){ return ''; } }
+var WORDS=['no','one','two','three','four','five','six'];
+var SESS={};
+function sess(pg){ return SESS[pg]=SESS[pg]||{i:0,step:'write',text:{},chk:{},t0:{},toast:''}; }
+function box(pg){ return document.getElementById('icp_'+pg); }
+function top(pill,prog){ return '<div class="top"><span class="ic-pill">'+pill+'</span><span class="prog">'+prog+'</span></div>'; }
+function nextBtnHTML(pg){ var nx=(typeof STEPS!=='undefined')?STEPS[STEPS.indexOf(pg)+1]:null, lab=nx==='sq5'?'Go on to the Module 5 quiz':/^mod\d$/.test(nx||'')?'Go on to Module '+nx.slice(3):'Go on';
+  return '<button type="button" class="go" data-act="next">'+lab+'</button>'; }
+
+ 
+function wState(pg){ var P=PAGES[pg], st=store(), first=P.qs.map(function(id){ return st.w[id]; }), fu=P.qs.map(function(id){ return st.w[id+'f']; });
+  var firstDone=first.every(Boolean), fuDone=fu.every(Boolean), last=Math.max.apply(null,first.map(function(r){ return r?r.ts:0; }).concat([0]));
+  return {firstDone:firstDone, fuDone:fuDone, dueAt:last+WAIT, due:firstDone&&Date.now()>=last+WAIT}; }
+function qOf(id, mode){ return mode==='first'?Object.assign({id:id},Q[id]):Object.assign({id:id+'f',base:id},F[id]); }
+function renderW(pg){
+  var P=PAGES[pg], S=sess(pg), ws=wState(pg), st=store(), el=box(pg); if(!el) return;
+  var mode=!ws.firstDone?'first':(ws.due&&!ws.fuDone)?'follow':null;
+  if(!mode) return doneW(pg, ws);
+  var ids=P.qs, i=0; while(i<ids.length&&st.w[mode==='first'?ids[i]:ids[i]+'f']) i++;
+  var q=qOf(ids[i],mode), n=ids.length, hh='';
+  if(S.mode!==mode||S.qid!==q.id){ S.mode=mode; S.qid=q.id; S.step='write'; }
+  if(!S.t0[q.id]) S.t0[q.id]=Date.now();
+  if(S.toast){ hh+='<div class="toast">'+S.toast+'</div>'; S.toast=''; }
+  hh+=top(MODNAME[P.mod]+(mode==='first'?'':' · Follow-up'), n>1?(i+1)+' of '+n:'');
+  if(i===0&&S.step==='write') hh+='<h1>'+(mode==='first'?'Write it the ICSE way':'How much do you remember?')+'</h1><p class="note">'+(mode==='first'
+     ?'ICSE answers are written in points. Start each point on a new line, and use the book’s words. You check your own answer: this is practice, not a test.'
+     :(n===1?'A new question':WORDS[n].charAt(0).toUpperCase()+WORDS[n].slice(1)+' new questions')+' on the same ideas as '+MODNAME[P.mod]+'. Write first, then check.')+'</p>';
+  hh+='<div class="ic-card"><span class="cmd">'+q.cmd+'</span>'+(q.marks?'<span class="mk">'+q.marks+' marks</span>':'')+'<div class="q">'+q.q+'</div><div class="how">'+q.how+'</div></div>';
+  if(S.step==='write'){
+    var t=S.text[q.id]||'', ok=(t.trim().match(/\S+/g)||[]).length>=3;
+    hh+='<textarea data-ta="1" aria-label="Your answer" placeholder="Write your full answer here…">'+h(t)+'</textarea>';
+    hh+='<p class="note">Write your full answer, in points, as you would in the exam. Start each point on a new line.</p>';
+    hh+='<button type="button" class="go" data-act="show"'+(ok?'':' disabled')+'>'+(ok?'I’ve written it: show the model answer':'Write your answer first')+'</button>';
+  } else {
+    hh+='<div class="ic-card"><h2 class="yh">Your answer</h2><div class="mine">'+h(S.text[q.id]||'')+'</div></div>';
+    hh+='<div class="ic-card model"><h2>✓ Model answer</h2>'+q.model+'<p class="note">The <span class="k">highlighted words</span> are the ones that earn marks.</p></div>';
+    var c=S.chk[q.id]||{};
+    hh+='<div class="ic-card check"><h2>Check your answer</h2><p class="note">For each idea, be honest: did your answer have it?</p>';
+    q.ideas.forEach(function(d){ var v=c[d[0]]||'';
+      hh+='<div class="idea '+v+'"><p>'+d[1]+'</p><div class="opts" role="group" aria-label="'+h(d[1])+'">'+['in','part','miss'].map(function(o){ return '<button type="button" data-k="'+d[0]+'" data-v="'+o+'" class="'+(v===o?'on':'')+'" aria-pressed="'+(v===o)+'">'+LBL[o]+'</button>'; }).join('')+'</div>'+(d[2]?'<div class="hint">💡 '+d[2]+'</div>':'')+'</div>'; });
+    var all=q.ideas.every(function(d){ return c[d[0]]; });
+    hh+='<button type="button" class="go" data-act="save"'+(all?'':' disabled')+'>'+(all?'Save my check':'Check every idea first')+'</button></div>';
+  }
+  el.innerHTML=hh;
+  var ta=el.querySelector('[data-ta]'), sb=el.querySelector('[data-act="show"]');
+  if(ta&&sb) ta.oninput=function(){ S.text[q.id]=ta.value; var ok=(ta.value.trim().match(/\S+/g)||[]).length>=3; sb.disabled=!ok; sb.textContent=ok?'I’ve written it: show the model answer':'Write your answer first'; };
+  if(sb) sb.onclick=function(){ if(sb.disabled) return; if(ta) S.text[q.id]=ta.value; S.step='check'; renderW(pg); scrollTopOf(el); };
+  el.querySelectorAll('.opts button').forEach(function(b){ b.onclick=function(){ var cc=S.chk[q.id]=S.chk[q.id]||{}; cc[b.dataset.k]=b.dataset.v; var sc=scroller(el), y=sc?sc.scrollTop:0; renderW(pg); if(sc) sc.scrollTop=y; }; });
+  var sv=el.querySelector('[data-act="save"]'); if(sv) sv.onclick=function(){ if(sv.disabled) return;
+    var cc=S.chk[q.id]||{}, now=Date.now();
+    st.w[q.id]={qv:1, cmd:q.cmd, text:S.text[q.id]||'', check:cc, selfChecked:true,
+                tipsShown:q.ideas.filter(function(d){ return d[2]&&(cc[d[0]]==='part'||cc[d[0]]==='miss'); }).map(function(d){ return d[0]; }),
+                ts:now, ms:now-(S.t0[q.id]||now), page:pg, mode:mode};
+    give(pg, mode, 12, 2); S.toast='⭐ +12 XP · 🪙 +2';
+    if(mode==='follow'&&wState(pg).fuDone){ give(pg, mode, 20, 2); S.toast='⭐ +12 XP · 🪙 +2 · Follow-up done: ⭐ +20 XP · 🪙 +2'; }
+    persist(); S.step='write'; renderW(pg); scrollTopOf(el); renderDue(); };
+}
+function summaryW(pg, mode){
+  var P=PAGES[pg], st=store(), fu=mode==='follow', n={in:0,part:0,miss:0}, rows=[], work=[], better=[], tot=0, lastIn=0, lastTot=0;
+  P.qs.forEach(function(id){ var q=qOf(id,mode), r=st.w[q.id]||{}, c=r.check||{}, k=0;
+    q.ideas.forEach(function(d){ var v=c[d[0]]||'miss', was=fu?((st.w[id]||{}).check||{})[d[0]]:null; n[v]++; tot++; if(v==='in') k++;
+      var label=d[1].replace(/^\([a-d]\) /,'');
+      if(v!=='in') work.push({cmd:q.short||q.cmd,label:label,v:v});
+      if(fu&&was&&was!=='in'&&v==='in') better.push({cmd:q.short||q.cmd,label:label}); });
+    rows.push('<div class="srow"><span class="scmd">'+(q.short||q.cmd)+'</span><span class="sdots">'+q.ideas.map(function(d){ return '<i class="dot '+(c[d[0]]||'miss')+'"></i>'; }).join('')+'</span><span class="sn">'+k+' of '+q.ideas.length+'</span></div>'); });
+  if(fu) P.qs.forEach(function(id){ var c=(st.w[id]||{}).check||{}; Q[id].ideas.forEach(function(d){ lastTot++; if(c[d[0]]==='in') lastIn++; }); });
+  var e=st.earn[pg+'.'+mode]||{xp:0,coins:0}, hh='';
+  hh+='<div class="ic-card"><div class="ic-big"><b>'+n.in+'</b> of '+tot+' points included'+(fu?'<span class="was">Last time: '+lastIn+' of '+lastTot+'</span>':'')+'</div>'+rows.join('')+
+      '<div class="skey"><span><i class="dot in"></i>Included</span><span><i class="dot part"></i>Partly</span><span><i class="dot miss"></i>Missed</span></div></div>';
+  if(fu&&better.length) hh+='<div class="ic-card good"><p><b>🎉 Better than last time</b></p><ul class="wl">'+better.map(function(x){ return '<li>'+x.label+' <span class="cmp">'+x.cmd+'</span></li>'; }).join('')+'</ul></div>';
+  hh+=work.length?'<div class="ic-card after"><p><b>To work on</b></p><ul class="wl">'+work.map(function(x){ return '<li><i class="dot '+x.v+'"></i>'+x.label+' <span class="cmp">'+x.cmd+'</span></li>'; }).join('')+'</ul></div>'
+                 :'<div class="ic-card good"><p><b>Every point included.</b> Well done.</p></div>';
+  hh+='<div class="earn">You earned ⭐ '+e.xp+' XP · 🪙 '+e.coins+' coins</div>';
+  return hh; }
+function doneW(pg, ws){
+  var P=PAGES[pg], S=sess(pg), el=box(pg), n=P.qs.length, hh='';
+  if(S.toast){ hh+='<div class="toast">'+S.toast+'</div>'; S.toast=''; }
+  if(ws.fuDone){
+    hh+=top(MODNAME[P.mod]+' · Follow-up','Done')+'<h1>Follow-up done</h1>'+summaryW(pg,'follow');
+    hh+='<details class="earlier"><summary>Your first answers</summary>'+summaryW(pg,'first')+'</details>';
+  } else {
+    hh+=top(MODNAME[P.mod],'Done')+'<h1>Well done: '+(n===1?'your answer':WORDS[n]+' answers')+' written</h1>'+summaryW(pg,'first');
+    hh+='<p class="note">Your follow-up opens on <b>'+dateOf(ws.dueAt)+'</b>: '+(n===1?'a new question':WORDS[n]+' new questions')+' on the same ideas. This is your own check, not a mark.</p>';
+  }
+  hh+=nextBtnHTML(pg);
+  el.innerHTML=hh; wireNext(el);
+}
+
+ 
+var NFIRST=['p1','p2','p3'];
+function nState(){ var st=store(), r3=st.n.p3, r4=st.n.p4;
+  return {firstDone:!!r3, fuDone:!!r4, dueAt:r3?r3.ts+WAIT:0, due:!!r3&&Date.now()>=r3.ts+WAIT}; }
+function unitSel(S,id,def){ var v=S.val[id+'u']||def; return '<select data-u="'+id+'" aria-label="unit">'+UNITS.map(function(u){ return '<option'+(u===v?' selected':'')+'>'+u+'</option>'; }).join('')+'</select>'; }
+function nSess(){ var S=sess('snum'); if(!S.val){ S.val={}; S.rec={}; S.tipOpen={}; S.slips={}; S.msg=''; S.st=0; S.shownUpTo=0; } return S; }
+function renderN(){
+  var pg='snum', S=nSess(), ns=nState(), st=store(), el=box(pg); if(!el) return;
+  var mode=!ns.firstDone?'first':(ns.due&&!ns.fuDone)?'follow':null;
+  if(!mode) return doneN(ns);
+  var list=mode==='first'?NFIRST:['p4'], k=0; while(k<list.length&&st.n[list[k]]) k++;
+  var pid=list[k], p=NP[pid], hh='';
+  if(S.pid!==pid){ S.pid=pid; S.st=0; S.shownUpTo=0; S.msg=''; S.t0=Date.now(); }
+  if(S.toast){ hh+='<div class="toast">'+S.toast+'</div>'; S.toast=''; }
+  hh+=top('Module 5'+(mode==='first'?'':' · Follow-up'), mode==='first'?(k+1)+' of '+list.length:'');
+  if(mode==='first'&&pid==='p1'&&S.shownUpTo===0) hh+='<h1>Solve it step by step</h1><p class="note">ICSE marks every step of a numerical, not just the answer. These six steps work for every one:</p><div class="steps6">'+STEPN.map(function(x,i){ return '<span><b>'+(i+1)+'.</b> '+x+'</span>'; }).join('')+'</div>';
+  if(mode==='follow'&&S.st===0) hh+='<h1>How much do you remember?</h1><p class="note">One new numerical, on your own, with the same six steps.</p>';
+  hh+='<div class="ic-card"><span class="stage">'+p.stage+'</span><span class="mk">'+p.marks+' marks</span><div class="prob">'+p.title+'</div><div class="ptext">'+p.text+'</div><div class="src">'+p.src+'</div></div>';
+  if(p.worked){
+    p.worked.forEach(function(w,i){ if(i>S.shownUpTo) return;
+      hh+='<div class="step6 done"><div class="sh"><span class="sn">'+(i+1)+'</span>'+w[0]+'</div><div class="shown">'+w[1]+'</div><div class="why">'+w[2]+'</div></div>'; });
+    hh+=S.shownUpTo<p.worked.length-1?'<button type="button" class="go" data-act="nextShow">Show the next step</button>':'<button type="button" class="go" data-act="toP2">Now you try one</button>';
+    el.innerHTML=hh; wireN(el,p,pid,mode); return; }
+  p.s.forEach(function(s,i){
+    var key=pid+i, state=S.rec[key], locked=i>S.st;
+    hh+='<div class="step6'+(state?' done':'')+(locked?' locked':'')+'"><div class="sh"><span class="sn">'+(state?'✓':(i+1))+'</span>'+s.k+'</div>';
+    if(locked){ hh+='</div>'; return; }
+    hh+='<div class="what">'+s.what+'</div>';
+    if(state){ hh+='<div class="shown">'+(state==='shown'?s.model:doneText(S,s,key))+'</div>'+(state==='shown'?'<div class="why">Shown: look at it carefully, then go on.</div>':'')+'</div>'; return; }
+    if(s.pick) hh+='<div class="row" role="group">'+s.pick.map(function(o,j){ return '<button type="button" class="ic-b" data-pick="'+j+'">'+o+'</button>'; }).join('')+'</div>';
+    else if(s.build) hh+='<div class="row"><b>'+s.lead+'</b></div><div class="row">'+['a','op','b'].map(function(nm,j){ return '<select data-b="'+nm+'" aria-label="part '+(j+1)+'"><option value="">choose…</option>'+s.opts[j].map(function(o){ return '<option'+(S.val[key+nm]===o?' selected':'')+'>'+o+'</option>'; }).join('')+'</select>'; }).join('')+'</div>';
+    else s.f.forEach(function(f){ hh+='<div class="row"><span>'+f[0]+'</span><input class="n" inputmode="decimal" data-f="'+f[1]+'" value="'+h(S.val[key+f[1]]||'')+'" aria-label="'+h(f[0])+'">'+(f[2]?unitSel(S,key+f[1],f[2]):'')+'</div>'; });
+    if(!s.pick) hh+='<div class="row"><button type="button" class="go sm" data-act="chk">Check</button>'+(p.tips?'':'<button type="button" class="ic-b" data-act="tip">Need a tip?</button>')+'</div>';
+    if(p.tips||S.tipOpen[key]) hh+='<div class="fb tip">💡 '+s.tip+'</div>';
+    if(S.msg) hh+='<div class="fb no">'+S.msg+'</div>';
+    if(S.tipOpen[key]||(S.rec[key+'x']||0)>=2) hh+='<button type="button" class="ic-b" data-act="showMe">Show me this step</button>';
+    hh+='</div>'; });
+  el.innerHTML=hh; wireN(el,p,pid,mode);
+}
+function doneText(S,s,key){ var g=function(n){ return h(S.val[key+n]||''); }, u=function(n,d){ return h(S.val[key+n+'u']||d); };
+  if(s.pick) return s.pick[s.ans]; if(s.build) return s.lead+' '+s.ans.join(' ');
+  return s.f.map(function(f){ return f[0]+' '+g(f[1])+(f[2]?' '+u(f[1],f[2]):''); }).join('<br>'); }
+function gather(el,S,p,pid,i){ var key=pid+i, v={};
+  el.querySelectorAll('[data-f]').forEach(function(e){ S.val[key+e.dataset.f]=e.value; v[e.dataset.f]=e.value; });
+  el.querySelectorAll('[data-u]').forEach(function(e){ S.val[e.dataset.u+'u']=e.value; v[e.dataset.u.slice(key.length)+'u']=e.value; });
+  el.querySelectorAll('[data-b]').forEach(function(e){ S.val[key+e.dataset.b]=e.value; v[e.dataset.b]=e.value; });
+  var all={}; p.s.forEach(function(_,j){ Object.keys(S.val).forEach(function(kk){ if(kk.indexOf(pid+j)===0) all[kk.slice((pid+j).length)]=S.val[kk]; }); });
+  return {v:v,all:all}; }
+function finishProblem(S,p,pid,mode){
+  var st=store(), now=Date.now();
+  if(p.worked){ st.n[pid]={seen:true, ts:now, ms:now-(S.t0||now), mode:mode}; }
+  else {
+    st.n[pid]={ts:now, ms:now-(S.t0||now), mode:mode, tipsOnScreen:!!p.tips, steps:p.s.map(function(s,i){ var key=pid+i, r=S.rec[key], x=S.rec[key+'x']||0, ent={};
+        Object.keys(S.val).forEach(function(kk){ if(kk.indexOf(key)===0) ent[kk.slice(key.length)]=S.val[kk]; });
+        return {step:s.k, how:r==='shown'?'shown':(r==='tip'?'tip':(x?'after another try':'alone')), tries:x, entered:ent, slips:S.slips[key]||[]}; })};
+    give('snum', mode, 12, 2); S.toast='⭐ +12 XP · 🪙 +2';
+    if(mode==='follow'){ give('snum', mode, 20, 2); S.toast='⭐ +12 XP · 🪙 +2 · Follow-up done: ⭐ +20 XP · 🪙 +2'; }
+  }
+  persist(); S.pid=null; renderDue(); }
+function wireN(el,p,pid,mode){
+  var S=nSess(), sc=function(){ scrollTopOf(el); };
+  var ns=el.querySelector('[data-act="nextShow"]'); if(ns) ns.onclick=function(){ S.shownUpTo++; renderN(); };
+  var t2=el.querySelector('[data-act="toP2"]'); if(t2) t2.onclick=function(){ finishProblem(S,p,pid,mode); renderN(); sc(); };
+  if(p.worked) return;
+  var i=S.st, s=p.s[i], key=pid+i;
+  var pass=function(){ S.rec[key]=S.rec[key]||((S.tipOpen[key]||p.tips)?'tip':'alone'); S.msg=''; S.st=i+1;
+    if(S.st>=p.s.length){ finishProblem(S,p,pid,mode); renderN(); sc(); } else renderN(); };
+  el.querySelectorAll('[data-pick]').forEach(function(b){ b.onclick=function(){ if(+b.dataset.pick===s.ans) return pass(); S.msg='Not that one. '+(p.tips?'':'Read the question again.'); S.rec[key+'x']=(S.rec[key+'x']||0)+1; renderN(); }; });
+  var c=el.querySelector('[data-act="chk"]'); if(c) c.onclick=function(){ var g=gather(el,S,p,pid,i), v=g.v;
+    var ok=s.build?(v.a===s.ans[0]&&v.op===s.ans[1]&&v.b===s.ans[2]):s.check(v,g.all);
+    if(ok) return pass();
+    S.rec[key+'x']=(S.rec[key+'x']||0)+1; var sl=(s.slip&&s.slip(v,g.all))||'';
+    if(sl) (S.slips[key]=S.slips[key]||[]).push(sl);
+    S.msg=sl||(s.build&&(!v.a||!v.op||!v.b)?'Choose all three parts.':'Not yet. Check each value and its unit.'); renderN(); };
+  var sm=el.querySelector('[data-act="showMe"]'); if(sm) sm.onclick=function(){ S.rec[key]='shown'; S.msg=''; S.st=i+1;
+    if(S.st>=p.s.length){ finishProblem(S,p,pid,mode); renderN(); sc(); } else renderN(); };
+  var tb=el.querySelector('[data-act="tip"]'); if(tb) tb.onclick=function(){ gather(el,S,p,pid,i); S.tipOpen[key]=true; renderN(); };
+}
+function levels(pid){ var r=store().n[pid]; if(!r||!r.steps) return null;
+  return r.steps.map(function(x){ return x.how==='alone'?'a':x.how==='shown'?'s':'h'; }); }
+function summaryN(pid, lastPid){
+  var p=NP[pid], lv=levels(pid)||[], alone=lv.filter(function(x){ return x==='a'; }).length, prac=p.s.filter(function(s,i){ return lv[i]!=='a'; }).map(function(s){ return s.k; });
+  var lastLv=lastPid?levels(lastPid):null, hh='';
+  hh+='<div class="ic-card"><div class="ic-big"><b>'+alone+'</b> of 6 steps on your own'+(lastLv?'<span class="was">Last time: '+lastLv.filter(function(x){ return x==='a'; }).length+' of 6</span>':'')+'</div>'
+    +'<div class="row">'+p.s.map(function(s,i){ return '<span class="ic-tag '+lv[i]+'">'+(i+1)+' '+s.k+'</span>'; }).join('')+'</div>'
+    +'<div class="note"><span class="ka">●</span> on your own · <span class="kh">●</span> needed a tip or another try · <span class="ks">●</span> shown</div><div class="note">In “'+p.title+'”, the numerical you did on your own.</div></div>';
+  hh+=prac.length?'<div class="ic-card after"><p><b>To practise</b></p><div class="note">'+prac.join(' · ')+'</div></div>':'<div class="ic-card good"><p><b>Every step on your own.</b> Well done.</p></div>';
+  return hh; }
+function doneN(ns){
+  var S=nSess(), el=box('snum'), st=store(), hh='';
+  if(S.toast){ hh+='<div class="toast">'+S.toast+'</div>'; S.toast=''; }
+  if(ns.fuDone){ var e=st.earn['snum.follow']||{xp:0,coins:0};
+    hh+=top('Module 5 · Follow-up','Done')+'<h1>Follow-up done</h1>'+summaryN('p4','p3')+'<div class="earn">You earned ⭐ '+e.xp+' XP · 🪙 '+e.coins+' coins</div>'; }
+  else { var e1=st.earn['snum.first']||{xp:0,coins:0};
+    hh+=top('Module 5','Done')+'<h1>Well done: numericals solved</h1>'+summaryN('p3')+'<div class="earn">You earned ⭐ '+e1.xp+' XP · 🪙 '+e1.coins+' coins</div>'
+      +'<p class="note">Your follow-up opens on <b>'+dateOf(ns.dueAt)+'</b>: one new numerical, on your own.</p>'; }
+  hh+=nextBtnHTML('snum');
+  el.innerHTML=hh; wireNext(el);
+}
+
+ 
+function scroller(el){ var w=el; while(w&&w!==document.body){ var cs=getComputedStyle(w); if(/(auto|scroll)/.test(cs.overflowY)&&w.scrollHeight>w.clientHeight) return w; w=w.parentElement; } return null; }
+function scrollTopOf(el){ var w=el; while(w&&w!==document.documentElement){ if(w.scrollTop) w.scrollTop=0; w=w.parentElement; } try{ window.scrollTo(0,0); }catch(e){} }
+function wireNext(el){ var b=el.querySelector('[data-act="next"]'); if(b) b.onclick=function(){ try{ goNext(); }catch(e){} }; }
+function render(pg){ try{ if(!PAGES[pg]) return; if(PAGES[pg].kind==='w') renderW(pg); else renderN(); }catch(e){ try{ console.error(e); }catch(_){} } }
+ 
+function dueList(){ var out=[];
+  Object.keys(PAGES).forEach(function(pg){ var P=PAGES[pg], s=P.kind==='w'?wState(pg):nState();
+    if(s.due&&!s.fuDone) out.push({pg:pg, label:MODNAME[P.mod]+' follow-up: '+(P.kind==='w'?'Write it the ICSE way':'Solve it step by step')}); });
+  return out; }
+function renderDue(){ var el=document.getElementById('icpDue'); if(!el) return; var L=dueList();
+  if(!L.length){ el.innerHTML=''; el.style.display='none'; return; }
+  el.style.display='';
+  el.innerHTML='<div class="icp-due"><div class="dh">✍️ '+(L.length===1?'One to write':L.length+' to write')+'</div>'+L.map(function(x){ return '<button type="button" class="ic-b" data-go="'+x.pg+'">'+x.label+' →</button>'; }).join('')+'</div>';
+  el.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ var i=STEPS.indexOf(b.dataset.go); if(i>=0) goToStep(i); }; }); }
+window.ICP={render:render, renderDue:renderDue, PAGES:PAGES, _state:function(){ return store(); }};
+var _go=window.goToStep;
+if(typeof _go==='function'){ window.goToStep=function(){ var r=_go.apply(this,arguments); try{ var id=STEPS[S.cur]; if(PAGES[id]) render(id); if(id==='s0') renderDue(); }catch(e){} return r; }; }
+ 
+try{ var ML=(typeof CHAPTER!=='undefined'&&CHAPTER.mascot&&CHAPTER.mascot.lines)||null; if(ML){
+  ['sw1','sw2','sw3'].forEach(function(id){ ML[id]='Write your answer in points first. Then check it against the model answer. ✍️'; });
+  ML.snum='Six steps, every time: Given, Required, Formula, Substitution, Calculation, Final answer. 🧮'; } }catch(e){}
+document.addEventListener('focusin',function(e){ try{ if(e.target.closest&&e.target.closest('.icp')&&/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)&&typeof Mascot!=='undefined'&&Mascot.close) Mascot.close(); }catch(_){} });
+function boot(){ try{ store(); renderDue(); var id=STEPS[S.cur]; if(PAGES[id]) render(id); }catch(e){} }
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
 <p style="text-align:center;font-size:12px;opacity:.7;margin:24px 0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))"><a href="credits.html" style="color:inherit">Photo, voice and music credits</a></p></body>
