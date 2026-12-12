@@ -177,6 +177,9 @@ th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
 .dcard .rwd{display:inline-block;margin-top:8px;font-size:.95rem;color:#FFC93C;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.45);border-radius:12px;padding:6px 12px}
 .dcard .rwd b{color:#FFC93C}.dcard .rwdx{display:block;color:#cbbf9a;font-size:.85rem;margin-top:1px}
 @media print{.dcard .rwd{color:#6b4e00!important;background:#fff6dc!important;border-color:#e0c26a!important}.dcard .rwd b{color:#6b4e00!important}.dcard .rwdx{color:#6b6457!important}}
+.dcard .noticed.fixedx{background:rgba(70,190,120,.1);border-color:rgba(70,190,120,.45);margin-top:8px}
+.dcard .dbody .noticed.fixedx{background:#e3f4e9}
+.dcard .noticed+.noticed{margin-top:8px}
 
 #app{padding-bottom:28px}#next{scroll-margin-bottom:20px}.reason{scroll-margin-top:12px;scroll-margin-bottom:20px}   
 </style>
@@ -514,9 +517,14 @@ function resultView(sess, forAdult){
   const offered=t=>Q.filter(q=>{ const a=sess.answers[q.id]||{};
     return [[a.choice,false],[a.reason,true]].some(([ch,isR])=>{ if(ch==null||(isR&&!q.reason)) return false; const right=isR?q.reason.answer:q.answer; if(ch===right) return false;
       return (isR?q.reason.options:q.options).some((_,i)=>i!==right&&trapFor(q,i,isR,chap)===t); }); }).length;
+   
+  const AX=(forAdult==='report'&&typeof acrossDisha==='function')?acrossDisha(sess.code):null, ax=AX&&AX.last===set.form?AX:{same:[],fixed:[]};
+  const sameOn=t=>{ const e=ax.same.find(x=>x.t===t); return e?e.on.slice(0,-1).map(f=>dn(f)).join(' and '):''; };
+  const fixedH=ax.fixed.filter(e=>kid(e.t)).map(e=>`<div class="noticed fixedx">🎉 <b>You fixed a mistake from Disha 1.</b> Now you know: ${esc(kid(e.t))}</div>`).join('');
   const noticed=Object.entries(seen).filter(([t,qs])=>qs.size>=3&&(sureOf[t]||new Set()).size>=3&&tail(Math.max(offered(t),qs.size),qs.size)<=0.1&&kid(t)).sort((a,b)=>b[1].size-a[1].size)
     .map(([t,qs])=>{ const parts=[...new Set([...qs].map(id=>Q.find(q=>q.id===id).concept))].map(k=>esc(name(k)));
-      return `<div class="noticed">🦉 <b>Mishu noticed</b> one wrong idea on ${qs.size} questions. <b>Remember:</b> ${esc(kid(t))}</div>`; }).join('');
+      const so=sameOn(t);
+      return `<div class="noticed">🦉 <b>Mishu noticed</b> one wrong idea on ${qs.size} questions.${so?` <b>Same mix-up as on ${so}.</b>`:''} <b>Remember:</b> ${esc(kid(t))}</div>`; }).join('')+fixedH;
    
   const rt=rateOf(sess.predict);
   const pill=k=>{ const [e,t]=st(k), go=goOver.includes(k);
